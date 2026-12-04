@@ -8,15 +8,23 @@ import {
   UserCog,
   Users,
   Warehouse,
+  type LucideIcon,
 } from "lucide-react";
 import type { Perfil } from "@/data/usuario";
+
+type ItemMenu = {
+  caminho: string;
+  nome: string;
+  icone: LucideIcon;
+  perfis: Perfil[];
+};
 
 export const ROTAS_PUBLICAS = ["/login", "/registrar"];
 
 const TODOS: Perfil[] = ["ADMIN", "ONG", "ADOTANTE", "VOLUNTARIO"];
 
 // os perfis seguem os @Roles do GET de cada módulo na API
-export const ITENS_MENU = [
+export const ITENS_MENU: ItemMenu[] = [
   { caminho: "/", nome: "Início", icone: House, perfis: TODOS },
   { caminho: "/animais", nome: "Animais", icone: PawPrint, perfis: TODOS },
   { caminho: "/abrigos", nome: "Abrigos", icone: Warehouse, perfis: TODOS },

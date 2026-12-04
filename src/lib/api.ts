@@ -26,13 +26,3 @@ api.interceptors.response.use(
     return Promise.reject(error);
   }
 );
-
-export function mensagemDeErro(error: unknown, padrao = "Erro inesperado") {
-  if (axios.isAxiosError(error)) {
-    const mensagem = error.response?.data?.message;
-    if (Array.isArray(mensagem)) return mensagem.join(", ");
-    if (typeof mensagem === "string") return mensagem;
-    if (!error.response) return "Não foi possível conectar com a API";
-  }
-  return padrao;
-}

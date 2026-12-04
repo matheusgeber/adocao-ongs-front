@@ -9,8 +9,7 @@ import {
   Users,
   Warehouse,
 } from "lucide-react";
-
-export type Perfil = "ADMIN" | "ONG" | "ADOTANTE" | "VOLUNTARIO";
+import type { Perfil } from "@/data/usuario";
 
 export const ROTAS_PUBLICAS = ["/login", "/registrar"];
 

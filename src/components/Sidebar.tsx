@@ -17,7 +17,7 @@ export default function Sidebar({ itens, caminhoAtual }: Props) {
       <div className="px-4 py-4">
         <button
           onClick={() => setOpen(!open)}
-          className="rounded-md p-1 text-blue-900 hover:bg-blue-50"
+          className="rounded-md p-1 text-[#2b357d] hover:bg-blue-50"
           aria-label="Recolher menu"
         >
           <Menu className="h-5 w-5" />
@@ -34,8 +34,8 @@ export default function Sidebar({ itens, caminhoAtual }: Props) {
               key={caminho}
               href={caminho}
               title={!open ? nome : undefined}
-              className={`flex items-center gap-3 rounded-full px-3 py-2 text-sm font-medium text-blue-900 ${
-                ativo ? "bg-yellow-400" : "hover:bg-blue-50"
+              className={`flex items-center gap-3 rounded-full px-3 py-2 text-sm font-medium text-[#2b357d] ${
+                ativo ? "bg-[#f5e50f]" : "hover:bg-blue-50"
               }`}
             >
               <Icone className="h-4 w-4 flex-shrink-0" />

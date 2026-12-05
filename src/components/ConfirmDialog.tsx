@@ -8,30 +8,40 @@ type ConfirmDialogProps = {
   title: string;
   triggerText?: string;
   onConfirmar: () => void | Promise<void>;
+  textoConfirmar?: string;
+  textoEnviando?: string;
+  variante?: "default" | "outline" | "destructive";
 };
 
 export default function ConfirmDialog({
   title,
   triggerText = "Deletar",
   onConfirmar,
+  textoConfirmar = "Confirmar Exclusão",
+  textoEnviando = "Excluindo...",
+  variante = "destructive",
 }: ConfirmDialogProps) {
   const [enviando, setEnviando] = useState(false);
 
   return (
-    <FormModal title={title} triggerText={triggerText} triggerVariant="destructive">
+    <FormModal title={title} triggerText={triggerText} triggerVariant={variante}>
       {(setOpen) => (
         <Button
-          variant="destructive"
+          variant={variante}
           className="w-full rounded-full"
           disabled={enviando}
           onClick={async () => {
             setEnviando(true);
-            await onConfirmar();
-            setEnviando(false);
-            setOpen(false);
+
+            try {
+              await onConfirmar();
+            } finally {
+              setEnviando(false);
+              setOpen(false);
+            }
           }}
         >
-          {enviando ? "Excluindo..." : "Confirmar Exclusão"}
+          {enviando ? textoEnviando : textoConfirmar}
         </Button>
       )}
     </FormModal>

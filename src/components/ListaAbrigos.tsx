@@ -123,7 +123,12 @@ export default function ListaAbrigos() {
         </div>
       </div>
 
-      <Paginacao pagina={pagina} totalPaginas={totalPaginas} onMudar={setPagina} />
+      <Paginacao
+        pagina={pagina}
+        totalPaginas={totalPaginas}
+        total={data?.total ?? 0}
+        onMudarPagina={setPagina}
+      />
     </div>
   );
 }

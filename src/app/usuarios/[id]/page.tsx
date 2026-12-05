@@ -91,6 +91,7 @@ export default function UsuarioDetalhePage() {
               <ConfirmDialog
                 title={`Desativar ${usuario.email}?`}
                 triggerText="Desativar"
+                textoConfirmar="Confirmar desativação"
                 onConfirmar={async () => {
                   await desativacao.enviar(desativar);
                 }}

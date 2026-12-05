@@ -4,7 +4,6 @@ import Link from "next/link";
 import DataTable from "@/components/DataTable";
 import FilterBar from "@/components/FilterBar";
 import { Button } from "@/components/ui/button";
-import FeedbackState from "@/components/FeedbackState";
 import { useAuth } from "@/contexts/AuthContext";
 import type { FiltrosAdocao } from "@/data/adocao";
 import { useAdocoes } from "@/hooks/useAdocoes";
@@ -13,6 +12,7 @@ import { mensagemDeErro } from "@/lib/erros";
 import { lilita } from "@/lib/fontes";
 import { columns } from "./config/columns";
 import { filtros } from "./config/filtros";
+import SolicitarAdocao from "./SolicitarAdocao";
 
 export default function AdocoesPage() {
   const { usuario } = useAuth();
@@ -24,13 +24,9 @@ export default function AdocoesPage() {
         <div className="mt-2 h-1 w-12 rounded-full bg-[#f5e50f]" />
       </div>
 
-      {/* a API não deixa o ADOTANTE listar adoções (403) */}
+      {/* a API não deixa o ADOTANTE listar adoções (403): ele só solicita */}
       {usuario?.perfil === "ADOTANTE" ? (
-        <FeedbackState
-          tipo="vazio"
-          titulo="Suas adoções"
-          mensagem="Acompanhe suas solicitações pela tela de Visitas."
-        />
+        <SolicitarAdocao />
       ) : (
         <ListaAdocoes />
       )}

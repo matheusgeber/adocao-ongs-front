@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import * as adocoesService from "@/services/adocoes/adocoes.service";
+import { listarAnimais } from "@/services/animais";
 import { toPaginaAdocoes, type FiltrosAdocao } from "@/data/adocao";
+import { filtrosAnimalParaApi, listaAnimaisDaApi } from "@/data/animal";
 
 export function useAdocoes(filtros: FiltrosAdocao) {
   const query = useQuery({
@@ -8,9 +10,24 @@ export function useAdocoes(filtros: FiltrosAdocao) {
     queryFn: async () => toPaginaAdocoes(await adocoesService.listar(filtros)),
   });
 
+  return query;
+}
+
+// usado pelo ADOTANTE, que não pode listar adoções: só os animais disponíveis e o solicitar
+export function useSolicitacao() {
+  const query = useQuery({
+    queryKey: ["animais", "disponiveis"],
+    // shortcut: pega até 100 animais disponíveis, sem paginação no formulário
+    queryFn: async () =>
+      listaAnimaisDaApi(
+        await listarAnimais(filtrosAnimalParaApi({ status: "DISPONIVEL", limit: 100 }))
+      ),
+  });
+
   async function solicitar(animalId: string) {
-    await adocoesService.solicitar(animalId);
+    const adocao = await adocoesService.solicitar(animalId);
     await query.refetch();
+    return adocao;
   }
 
   return { ...query, solicitar };

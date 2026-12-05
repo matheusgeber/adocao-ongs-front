@@ -37,8 +37,8 @@ export const ITENS_MENU: ItemMenu[] = [
   { caminho: "/visitas", nome: "Visitas", icone: CalendarCheck, perfis: TODOS },
   { caminho: "/acompanhamentos", nome: "Acompanhamentos", icone: ClipboardList, perfis: TODOS },
   { caminho: "/questionarios", nome: "Questionários", icone: ListChecks, perfis: ["ADMIN", "ONG"] },
-  // ONGs e Usuários não aparecem no menu da ONG no design: só o ADMIN vê
-  { caminho: "/ongs", nome: "ONGs", icone: Building2, perfis: ["ADMIN"] },
+  // a ONG entra em ONGs para editar a própria (editar outra dá 403 na API)
+  { caminho: "/ongs", nome: "ONGs", icone: Building2, perfis: ["ADMIN", "ONG"] },
   { caminho: "/usuarios", nome: "Usuários", icone: UserCog, perfis: ["ADMIN"] },
 ];
 

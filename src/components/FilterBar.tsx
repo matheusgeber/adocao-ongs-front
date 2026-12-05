@@ -12,7 +12,7 @@ export type OpcaoFiltro = {
 export type FiltroConfig = {
     nome: string;
     rotulo: string;
-    tipo: "texto" | "opcoes";
+    tipo: "texto" | "data" | "opcoes";
     opcoes?: OpcaoFiltro[];
 };
 
@@ -55,9 +55,10 @@ export default function FilterBar({ filtros, valores, onAplicar, onLimpar }: Pro
                         {filtro.rotulo}
                     </label>
 
-                    {filtro.tipo === "texto" ? (
+                    {filtro.tipo !== "opcoes" ? (
                         <Input
                             id={`filtro-${filtro.nome}`}
+                            type={filtro.tipo === "data" ? "date" : "text"}
                             value={valorDe(filtro.nome)}
                             onChange={(e) => alterar(filtro.nome, e.target.value)}
                             placeholder={filtro.rotulo}

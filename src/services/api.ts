@@ -1,5 +1,2 @@
-import axios from "axios";
-
-export const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000",
-});
+// a API exige login em todas as rotas: usa o mesmo axios do lib/api, que manda o token
+export { api } from "@/lib/api";

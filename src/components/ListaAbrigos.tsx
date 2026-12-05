@@ -5,36 +5,40 @@ import Link from "next/link";
 import AbrigoFormModal from "@/components/AbrigoFormModal";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import EstadoDaLista from "@/components/EstadoDaLista";
+import FilterBar, { type FiltroConfig } from "@/components/FilterBar";
 import Paginacao from "@/components/Paginacao";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { useAbrigos } from "@/hooks/useAbrigos";
 import { excluirAbrigo } from "@/services/abrigos";
 import { mensagemDeErro } from "@/lib/erros";
 
 const LIMITE = 6;
 
+const filtrosConfig: FiltroConfig[] = [
+  { nome: "cidade", rotulo: "Cidade", tipo: "texto" },
+  { nome: "ongId", rotulo: "ID da ONG", tipo: "texto" },
+];
+
 export default function ListaAbrigos() {
   const [pagina, setPagina] = useState(1);
-  const [cidadeDigitada, setCidadeDigitada] = useState("");
-  const [ongDigitada, setOngDigitada] = useState("");
-  const [cidade, setCidade] = useState("");
-  const [ongId, setOngId] = useState("");
+  const [filtros, setFiltros] = useState<Record<string, string>>({});
   const [erroAcao, setErroAcao] = useState<string | null>(null);
 
   const { data, isLoading, isError, error, refetch } = useAbrigos({
     page: pagina,
     limit: LIMITE,
-    cidade,
-    ongId,
+    cidade: filtros.cidade?.trim() ?? "",
+    ongId: filtros.ongId?.trim() ?? "",
   });
 
   const totalPaginas = Math.max(1, Math.ceil((data?.total ?? 0) / LIMITE));
 
-  function filtrar(e: React.FormEvent) {
-    e.preventDefault();
-    setCidade(cidadeDigitada.trim());
-    setOngId(ongDigitada.trim());
+  function aplicarFiltros(valores: Record<string, string>) {
+    setFiltros(valores);
+    setPagina(1);
+  }
+
+  function limparFiltros() {
+    setFiltros({});
     setPagina(1);
   }
 
@@ -50,21 +54,12 @@ export default function ListaAbrigos() {
 
   return (
     <div className="flex flex-col gap-3">
-      <form onSubmit={filtrar} className="flex flex-wrap gap-2">
-        <Input
-          value={cidadeDigitada}
-          onChange={(e) => setCidadeDigitada(e.target.value)}
-          placeholder="Filtrar por cidade"
-          className="w-56 rounded-full border-2 border-[#e5e7f0] px-4"
-        />
-        <Input
-          value={ongDigitada}
-          onChange={(e) => setOngDigitada(e.target.value)}
-          placeholder="ID da ONG"
-          className="w-56 rounded-full border-2 border-[#e5e7f0] px-4"
-        />
-        <Button type="submit">Filtrar</Button>
-      </form>
+      <FilterBar
+        filtros={filtrosConfig}
+        valores={filtros}
+        onAplicar={aplicarFiltros}
+        onLimpar={limparFiltros}
+      />
 
       {erroAcao && (
         <p role="alert" className="rounded-2xl bg-red-100 p-3 font-bold text-red-800">

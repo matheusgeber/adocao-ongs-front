@@ -3,10 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import AnimalFormModal from "@/components/AnimalFormModal";
-import BadgeStatusAnimal from "@/components/BadgeStatusAnimal";
+import StatusBadge from "@/components/StatusBadge";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import EstadoDaLista from "@/components/EstadoDaLista";
-import FiltroPilulas from "@/components/FiltroPilulas";
+import FilterBar, { type FiltroConfig } from "@/components/FilterBar";
 import Paginacao from "@/components/Paginacao";
 import { useAnimais } from "@/hooks/useAnimais";
 import { excluirAnimal } from "@/services/animais";
@@ -16,29 +16,34 @@ import { opcoesEspecie, opcoesPorte, opcoesStatus, type Porte, type StatusAnimal
 
 const LIMITE = 6;
 
-const filtroEspecie = [{ valor: "", rotulo: "Todas" }, ...opcoesEspecie];
-const filtroPorte = [{ valor: "", rotulo: "Todos" }, ...opcoesPorte];
-const filtroStatus = [{ valor: "", rotulo: "Todos" }, ...opcoesStatus];
+const filtrosConfig: FiltroConfig[] = [
+  { nome: "especie", rotulo: "Espécie", tipo: "opcoes", opcoes: [{ valor: "", rotulo: "Todas" }, ...opcoesEspecie] },
+  { nome: "porte", rotulo: "Porte", tipo: "opcoes", opcoes: [{ valor: "", rotulo: "Todos" }, ...opcoesPorte] },
+  { nome: "status", rotulo: "Status", tipo: "opcoes", opcoes: [{ valor: "", rotulo: "Todos" }, ...opcoesStatus] },
+];
 
 export default function ListaAnimais() {
   const [pagina, setPagina] = useState(1);
-  const [especie, setEspecie] = useState("");
-  const [porte, setPorte] = useState("");
-  const [status, setStatus] = useState("");
+  const [filtros, setFiltros] = useState<Record<string, string>>({});
   const [erroAcao, setErroAcao] = useState<string | null>(null);
 
   const { data, isLoading, isError, error, refetch } = useAnimais({
     page: pagina,
     limit: LIMITE,
-    especie,
-    porte: porte as Porte | "",
-    status: status as StatusAnimal | "",
+    especie: filtros.especie ?? "",
+    porte: (filtros.porte ?? "") as Porte | "",
+    status: (filtros.status ?? "") as StatusAnimal | "",
   });
 
   const totalPaginas = Math.max(1, Math.ceil((data?.total ?? 0) / LIMITE));
 
-  function mudarFiltro(setar: (valor: string) => void, valor: string) {
-    setar(valor);
+  function aplicarFiltros(valores: Record<string, string>) {
+    setFiltros(valores);
+    setPagina(1);
+  }
+
+  function limparFiltros() {
+    setFiltros({});
     setPagina(1);
   }
 
@@ -54,11 +59,12 @@ export default function ListaAnimais() {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-col gap-2">
-        <FiltroPilulas opcoes={filtroEspecie} valorAtual={especie} onMudar={(v) => mudarFiltro(setEspecie, v)} />
-        <FiltroPilulas opcoes={filtroPorte} valorAtual={porte} onMudar={(v) => mudarFiltro(setPorte, v)} />
-        <FiltroPilulas opcoes={filtroStatus} valorAtual={status} onMudar={(v) => mudarFiltro(setStatus, v)} />
-      </div>
+      <FilterBar
+        filtros={filtrosConfig}
+        valores={filtros}
+        onAplicar={aplicarFiltros}
+        onLimpar={limparFiltros}
+      />
 
       {erroAcao && (
         <p role="alert" className="rounded-2xl bg-red-100 p-3 font-bold text-red-800">
@@ -93,7 +99,7 @@ export default function ListaAnimais() {
                   <td>{formatarEspecie(animal.especie)}</td>
                   <td>{formatarPorte(animal.porte)}</td>
                   <td>
-                    <BadgeStatusAnimal status={animal.status} />
+                    <StatusBadge status={animal.status} />
                   </td>
                   <td>
                     <div className="flex flex-wrap gap-2">

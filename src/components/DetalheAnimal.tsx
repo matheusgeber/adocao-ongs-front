@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import AnimalFormModal from "@/components/AnimalFormModal";
-import BadgeStatusAnimal from "@/components/BadgeStatusAnimal";
+import StatusBadge from "@/components/StatusBadge";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import EstadoDaLista from "@/components/EstadoDaLista";
 import RegistroSaudeFormModal from "@/components/RegistroSaudeFormModal";
@@ -72,7 +72,7 @@ export default function DetalheAnimal({ id }: { id: string }) {
           <div>
             <div className="flex items-center gap-3">
               <h1 className="font-['Lilita_One'] text-4xl text-[#2b357d]">{animal.nome}</h1>
-              <BadgeStatusAnimal status={animal.status} />
+              <StatusBadge status={animal.status} />
             </div>
             <div className="mt-1 h-1 w-10 rounded-full bg-[#f5e50f]" />
           </div>

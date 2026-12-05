@@ -4,11 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import EstadoDaLista from "@/components/EstadoDaLista";
-import FiltroPilulas from "@/components/FiltroPilulas";
+import FilterBar, { type FiltroConfig } from "@/components/FilterBar";
 import Paginacao from "@/components/Paginacao";
 import RegistroSaudeFormModal from "@/components/RegistroSaudeFormModal";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { useRegistrosSaude } from "@/hooks/useRegistrosSaude";
 import { excluirRegistroSaude } from "@/services/registros-saude";
 import { mensagemDeErro } from "@/lib/erros";
@@ -17,27 +15,32 @@ import { opcoesTipoRegistro, type TipoRegistro } from "@/data/registro-saude";
 
 const LIMITE = 6;
 
-const filtroTipo = [{ valor: "", rotulo: "Todos" }, ...opcoesTipoRegistro];
+const filtrosConfig: FiltroConfig[] = [
+  { nome: "tipo", rotulo: "Tipo", tipo: "opcoes", opcoes: [{ valor: "", rotulo: "Todos" }, ...opcoesTipoRegistro] },
+  { nome: "animalId", rotulo: "ID do animal", tipo: "texto" },
+];
 
 export default function ListaRegistrosSaude() {
   const [pagina, setPagina] = useState(1);
-  const [tipo, setTipo] = useState("");
-  const [animalDigitado, setAnimalDigitado] = useState("");
-  const [animalId, setAnimalId] = useState("");
+  const [filtros, setFiltros] = useState<Record<string, string>>({});
   const [erroAcao, setErroAcao] = useState<string | null>(null);
 
   const { data, isLoading, isError, error, refetch } = useRegistrosSaude({
     page: pagina,
     limit: LIMITE,
-    tipo: tipo as TipoRegistro | "",
-    animalId,
+    tipo: (filtros.tipo ?? "") as TipoRegistro | "",
+    animalId: filtros.animalId?.trim() ?? "",
   });
 
   const totalPaginas = Math.max(1, Math.ceil((data?.total ?? 0) / LIMITE));
 
-  function filtrarPorAnimal(e: React.FormEvent) {
-    e.preventDefault();
-    setAnimalId(animalDigitado.trim());
+  function aplicarFiltros(valores: Record<string, string>) {
+    setFiltros(valores);
+    setPagina(1);
+  }
+
+  function limparFiltros() {
+    setFiltros({});
     setPagina(1);
   }
 
@@ -53,24 +56,12 @@ export default function ListaRegistrosSaude() {
 
   return (
     <div className="flex flex-col gap-3">
-      <FiltroPilulas
-        opcoes={filtroTipo}
-        valorAtual={tipo}
-        onMudar={(valor) => {
-          setTipo(valor);
-          setPagina(1);
-        }}
+      <FilterBar
+        filtros={filtrosConfig}
+        valores={filtros}
+        onAplicar={aplicarFiltros}
+        onLimpar={limparFiltros}
       />
-
-      <form onSubmit={filtrarPorAnimal} className="flex flex-wrap gap-2">
-        <Input
-          value={animalDigitado}
-          onChange={(e) => setAnimalDigitado(e.target.value)}
-          placeholder="ID do animal"
-          className="w-72 rounded-full border-2 border-[#e5e7f0] px-4"
-        />
-        <Button type="submit">Filtrar</Button>
-      </form>
 
       {erroAcao && (
         <p role="alert" className="rounded-2xl bg-red-100 p-3 font-bold text-red-800">

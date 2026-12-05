@@ -1,11 +1,22 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import Header from "@/components/Header";
 import Sidebar from "@/components/Sidebar";
-import { ITENS_MENU, ROTAS_PUBLICAS } from "@/routes/rotas";
+import { useAuth } from "@/contexts/AuthContext";
+import { perfilLabels } from "@/data/usuario";
+import RotaProtegida from "@/routes/RotaProtegida";
+import { ITENS_MENU, itensDoPerfil, ROTAS_PUBLICAS } from "@/routes/rotas";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const { usuario, sair } = useAuth();
+
+  async function onSair() {
+    await sair();
+    router.push("/login");
+  }
 
   if (ROTAS_PUBLICAS.includes(pathname)) {
     return (
@@ -16,13 +27,24 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     );
   }
 
+  // perfis que podem ver a tela atual (também vale para /adocoes/123)
+  const itemAtual = ITENS_MENU.find(
+    (item) => item.caminho !== "/" && pathname.startsWith(item.caminho)
+  );
+
   return (
     <div className="flex min-h-screen flex-col">
-      <div>Header do Rangel</div>
+      <Header
+        email={usuario?.email ?? ""}
+        perfil={usuario ? perfilLabels[usuario.perfil] : ""}
+        onSair={onSair}
+      />
 
       <div className="flex flex-1">
-        <Sidebar itens={ITENS_MENU} caminhoAtual={pathname} />
-        <main className="flex-1 bg-background p-6">{children}</main>
+        <Sidebar itens={usuario ? itensDoPerfil(usuario.perfil) : []} caminhoAtual={pathname} />
+        <main className="flex-1 bg-background p-6">
+          <RotaProtegida perfis={itemAtual?.perfis}>{children}</RotaProtegida>
+        </main>
       </div>
 
       <div>Footer do Rodrigues</div>

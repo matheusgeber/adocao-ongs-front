@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { login, type LoginPayload } from "@/services/auth/auth.service";
-import { setToken } from "@/lib/auth";
+import type { LoginPayload } from "@/services/auth/auth.service";
+import { useAuth } from "@/contexts/AuthContext";
 import { mensagemDeErro } from "@/lib/erros";
 
 export function useLogin() {
   const router = useRouter();
+  const { entrar: entrarNoContexto } = useAuth();
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
 
@@ -13,8 +14,8 @@ export function useLogin() {
     setEnviando(true);
     setErro(null);
     try {
-      const { accessToken } = await login(dados);
-      setToken(accessToken);
+      // pelo AuthContext, para o menu e a RotaProtegida saberem quem entrou
+      await entrarNoContexto(dados.email, dados.senha);
       router.push("/");
     } catch (e) {
       // 401 (senha errada) e 423 (conta bloqueada) vêm com a mensagem da API

@@ -38,5 +38,9 @@ export function useOng(id: string) {
     await query.refetch();
   }
 
-  return { ...query, atualizar };
+  async function excluir() {
+    await ongsService.excluir(id);
+  }
+
+  return { ...query, atualizar, excluir };
 }

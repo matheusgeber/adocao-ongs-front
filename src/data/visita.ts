@@ -1,5 +1,6 @@
 import { limparFiltros } from "@/lib/filtros";
 import type { Adocao } from "./adocao";
+import { toPagina, type RespostaPaginada } from "./paginacao";
 
 export type StatusVisita = "AGENDADA" | "REALIZADA";
 
@@ -12,14 +13,6 @@ export type Visita = {
   voluntarioId: string;
   adocao: Adocao;
   voluntario: { id: string; email: string };
-};
-
-export type ListaVisitas = {
-  dados: Visita[];
-  total: number;
-  page: number;
-  limit: number;
-  totalPaginas: number;
 };
 
 export type FiltrosVisita = {
@@ -51,4 +44,8 @@ export function visitaParaApi(valores: ValoresVisita) {
 
 export function filtrosVisitaParaApi(filtros: FiltrosVisita) {
   return limparFiltros(filtros);
+}
+
+export function toPaginaVisitas(resposta: RespostaPaginada<Visita>) {
+  return toPagina(resposta, (visita) => visita);
 }

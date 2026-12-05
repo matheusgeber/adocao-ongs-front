@@ -1,6 +1,7 @@
 import { limparFiltros } from "@/lib/filtros";
 import { formatarTipoAcompanhamento } from "@/lib/formatters";
 import type { Adocao } from "./adocao";
+import { toPagina, type RespostaPaginada } from "./paginacao";
 
 export type TipoAcompanhamento = "DIAS_30" | "DIAS_90";
 export type StatusAcompanhamento = "PENDENTE" | "REALIZADO" | "ATRASADO";
@@ -14,14 +15,6 @@ export type Acompanhamento = {
   observacao: string | null;
   adocaoId: string;
   adocao: Adocao;
-};
-
-export type ListaAcompanhamentos = {
-  dados: Acompanhamento[];
-  total: number;
-  page: number;
-  limit: number;
-  totalPaginas: number;
 };
 
 export type FiltrosAcompanhamento = {
@@ -57,4 +50,8 @@ export function acompanhamentoParaApi(valores: ValoresAcompanhamento) {
 
 export function filtrosAcompanhamentoParaApi(filtros: FiltrosAcompanhamento) {
   return limparFiltros(filtros);
+}
+
+export function toPaginaAcompanhamentos(resposta: RespostaPaginada<Acompanhamento>) {
+  return toPagina(resposta, (acompanhamento) => acompanhamento);
 }

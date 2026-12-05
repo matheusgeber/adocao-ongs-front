@@ -13,7 +13,7 @@ export type OpcaoCampo = {
 export type Campo = {
   nome: string;
   rotulo: string;
-  tipo: "texto" | "numero" | "data" | "email" | "senha" | "radio";
+  tipo: "texto" | "numero" | "data" | "dataHora" | "email" | "senha" | "radio";
   opcoes?: OpcaoCampo[];
   regras?: RegisterOptions;
   placeholder?: string;
@@ -32,6 +32,7 @@ const tiposHtml = {
   texto: "text",
   numero: "number",
   data: "date",
+  dataHora: "datetime-local",
   email: "email",
   senha: "password",
 };

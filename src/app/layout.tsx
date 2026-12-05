@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Providers from "./providers";
 import AppLayout from "@/layouts/AppLayout";
+import Loading from "./loading";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +29,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <Providers>
-          <AppLayout>{children}</AppLayout>
+          {/* o AppLayout lê a URL (usePathname); com cacheComponents isso precisa de Suspense para o build */}
+          <Suspense fallback={<Loading />}>
+            <AppLayout>{children}</AppLayout>
+          </Suspense>
         </Providers>
       </body>
     </html>

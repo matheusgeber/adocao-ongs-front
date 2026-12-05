@@ -1,6 +1,7 @@
 import { limparFiltros } from "@/lib/filtros";
 import { formatarStatusAdocao } from "@/lib/formatters";
 import type { AnimalApi } from "./animal";
+import { toPagina, type RespostaPaginada } from "./paginacao";
 
 export type StatusAdocao = "EM_ANALISE" | "APROVADA" | "REJEITADA" | "CONCLUIDA" | "CANCELADA";
 
@@ -14,15 +15,6 @@ export type Adocao = {
   animalId: string;
   animal: AnimalApi;
   adotante: { id: string; nome: string };
-};
-
-// adoções, visitas e acompanhamentos voltam da API nesse formato
-export type ListaAdocoes = {
-  dados: Adocao[];
-  total: number;
-  page: number;
-  limit: number;
-  totalPaginas: number;
 };
 
 export type FiltrosAdocao = {
@@ -39,4 +31,9 @@ export const opcoesStatusAdocao = (
 
 export function filtrosAdocaoParaApi(filtros: FiltrosAdocao) {
   return limparFiltros(filtros);
+}
+
+// a adoção já vem pronta da API; só deixa a página no mesmo formato dos outros módulos
+export function toPaginaAdocoes(resposta: RespostaPaginada<Adocao>) {
+  return toPagina(resposta, (adocao) => adocao);
 }

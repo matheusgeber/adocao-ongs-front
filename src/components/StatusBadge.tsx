@@ -22,6 +22,8 @@ const cores: Record<string, string> = {
     REJEITADA: VERMELHO,
     CANCELADA: VERMELHO,
     BLOQUEADO: VERMELHO,
+    ATIVA: VERDE,
+    ATIVO: VERDE,
 };
 
 function chaveDoStatus(status: string) {

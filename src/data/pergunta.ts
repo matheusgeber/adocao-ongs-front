@@ -19,6 +19,7 @@ export type Pergunta = {
     categoriaLabel: string;
     peso: number;
     ativa: boolean;
+    status: string;
 };
 
 export type FiltrosPergunta = {
@@ -32,7 +33,7 @@ export type ValoresPergunta = {
     texto: string;
     categoria: CategoriaPergunta;
     peso: string;
-    ativa: boolean;
+    ativa: string;
 };
 
 export const opcoesCategoriaPergunta = (
@@ -53,6 +54,7 @@ export function toPergunta(pergunta: PerguntaApi): Pergunta {
         categoriaLabel: formatarCategoriaPergunta(pergunta.categoria),
         peso: pergunta.peso,
         ativa: pergunta.ativa,
+        status: pergunta.ativa ? "Ativa" : "Inativa",
     };
 }
 
@@ -65,7 +67,7 @@ export function perguntaParaApi(valores: ValoresPergunta) {
         texto: valores.texto.trim(),
         categoria: valores.categoria,
         peso: Number(valores.peso),
-        ativa: valores.ativa,
+        ativa: valores.ativa === "true",
     };
 }
 

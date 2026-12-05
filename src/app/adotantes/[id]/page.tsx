@@ -95,7 +95,6 @@ export default function AdotanteDetalhePage() {
                                 triggerText="Desbloquear"
                                 variante="default"
                                 textoConfirmar="Confirmar desbloqueio"
-                                textoEnviando="Desbloqueando..."
                                 onConfirmar={async () => {
                                     setErroAcao(null);
                                     try {

@@ -5,26 +5,38 @@ import { Card, CardContent } from "@/components/ui/card";
 
 type Props = {
   tipo: "carregando" | "vazio" | "erro";
+  titulo?: string;
   mensagem?: string;
   onTentarDeNovo?: () => void;
 };
 
-const mensagensPadrao = {
+// textos do design: um título e, embaixo, a mensagem (no erro, a da API)
+const titulosPadrao = {
   carregando: "Carregando...",
   vazio: "Nenhum registro encontrado",
-  erro: "Não foi possível carregar os dados.",
+  erro: "Erro ao carregar os dados",
 };
 
-export default function FeedbackState({ tipo, mensagem, onTentarDeNovo }: Props) {
+const mensagensPadrao = {
+  carregando: "",
+  vazio: "Mude os filtros ou cadastre um novo registro.",
+  erro: "",
+};
+
+export default function FeedbackState({ tipo, titulo, mensagem, onTentarDeNovo }: Props) {
+  const texto = mensagem ?? mensagensPadrao[tipo];
+
   return (
     <Card>
-      <CardContent className="flex flex-col items-center gap-4 py-6 text-center">
-        <p className={tipo === "erro" ? "text-destructive" : "text-muted-foreground"}>
-          {mensagem ?? mensagensPadrao[tipo]}
+      <CardContent className="flex flex-col items-center gap-2 py-6 text-center">
+        <p className={`font-bold ${tipo === "erro" ? "text-destructive" : "text-[#2b357d]"}`}>
+          {titulo ?? titulosPadrao[tipo]}
         </p>
 
+        {texto && <p className="text-sm text-muted-foreground">{texto}</p>}
+
         {tipo === "erro" && onTentarDeNovo && (
-          <Button variant="outline" onClick={onTentarDeNovo}>
+          <Button variant="outline" className="mt-2" onClick={onTentarDeNovo}>
             Tentar de novo
           </Button>
         )}

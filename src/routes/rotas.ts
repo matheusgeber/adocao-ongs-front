@@ -3,8 +3,10 @@ import {
   CalendarCheck,
   ClipboardList,
   HeartHandshake,
-  House,
+  LayoutDashboard,
+  ListChecks,
   PawPrint,
+  Syringe,
   UserCog,
   Users,
   Warehouse,
@@ -23,16 +25,19 @@ export const ROTAS_PUBLICAS = ["/login", "/registrar"];
 
 const TODOS: Perfil[] = ["ADMIN", "ONG", "ADOTANTE", "VOLUNTARIO"];
 
-// os perfis seguem os @Roles do GET de cada módulo na API
+// os perfis seguem os @Roles do GET de cada módulo na API; a ordem segue o design
 export const ITENS_MENU: ItemMenu[] = [
-  { caminho: "/", nome: "Início", icone: House, perfis: TODOS },
+  { caminho: "/", nome: "Dashboard", icone: LayoutDashboard, perfis: TODOS },
   { caminho: "/animais", nome: "Animais", icone: PawPrint, perfis: TODOS },
   { caminho: "/abrigos", nome: "Abrigos", icone: Warehouse, perfis: TODOS },
-  { caminho: "/ongs", nome: "ONGs", icone: Building2, perfis: TODOS },
+  { caminho: "/registros-saude", nome: "Registros de saúde", icone: Syringe, perfis: ["ADMIN", "ONG", "VOLUNTARIO"] },
   { caminho: "/adotantes", nome: "Adotantes", icone: Users, perfis: ["ADMIN", "ONG"] },
   { caminho: "/adocoes", nome: "Adoções", icone: HeartHandshake, perfis: ["ADMIN", "ONG"] },
   { caminho: "/visitas", nome: "Visitas", icone: CalendarCheck, perfis: TODOS },
   { caminho: "/acompanhamentos", nome: "Acompanhamentos", icone: ClipboardList, perfis: TODOS },
+  { caminho: "/questionarios", nome: "Questionários", icone: ListChecks, perfis: ["ADMIN", "ONG"] },
+  // ONGs e Usuários não aparecem no menu da ONG no design: só o ADMIN vê
+  { caminho: "/ongs", nome: "ONGs", icone: Building2, perfis: ["ADMIN"] },
   { caminho: "/usuarios", nome: "Usuários", icone: UserCog, perfis: ["ADMIN"] },
 ];
 

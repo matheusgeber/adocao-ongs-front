@@ -25,7 +25,13 @@ export default function RotaProtegida({ children, perfis }: Props) {
   if (!usuario) return null;
 
   if (perfis && !perfis.includes(usuario.perfil)) {
-    return <FeedbackState tipo="erro" mensagem="Você não tem permissão para acessar esta página." />;
+    return (
+      <FeedbackState
+        tipo="erro"
+        titulo="Sem permissão"
+        mensagem="Você não tem permissão para acessar esta página."
+      />
+    );
   }
 
   return children;

@@ -14,7 +14,7 @@ export default function Sidebar({ itens, caminhoAtual }: Props) {
 
   return (
     <aside className="border-r bg-white">
-      <div className="px-4 py-4">
+      <div className="flex items-center gap-3 px-4 py-4">
         <button
           onClick={() => setOpen(!open)}
           className="rounded-md p-1 text-[#2b357d] hover:bg-blue-50"
@@ -22,6 +22,7 @@ export default function Sidebar({ itens, caminhoAtual }: Props) {
         >
           <Menu className="h-5 w-5" />
         </button>
+        {open && <span className="font-bold text-[#2b357d]">Menu</span>}
       </div>
 
       <nav className="flex flex-col gap-1 p-3">

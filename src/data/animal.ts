@@ -136,9 +136,15 @@ export function animalParaApi(valores: ValoresAnimal): AnimalParaApi {
   };
 }
 
-export function animalParaApiEdicao(valores: ValoresAnimal): AnimalParaApiEdicao {
+export function animalParaApiEdicao(
+  valores: ValoresAnimal,
+  statusAtual?: string
+): AnimalParaApiEdicao {
   const { abrigoId, ...resto } = animalParaApi(valores);
   void abrigoId;
+  if (statusAtual && resto.status === statusAtual.toLowerCase()) {
+    resto.status = undefined;
+  }
   return resto;
 }
 

@@ -1,17 +1,17 @@
 import { useQuery } from "@tanstack/react-query";
-import { buscarAbrigo, listarAbrigos } from "@/services/abrigos";
-import { filtrosAbrigoParaApi, type FiltrosAbrigo } from "@/data/abrigo";
+import { listarRegistrosSaude } from "@/services/registros-saude";
+import {
+  filtrosRegistroParaApi,
+  listaRegistrosDaApi,
+  type FiltrosRegistro,
+} from "@/data/registro-saude";
 
-export function useAbrigos(filtros: FiltrosAbrigo) {
+export function useRegistrosSaude(filtros: FiltrosRegistro) {
   return useQuery({
-    queryKey: ["abrigos", filtros],
-    queryFn: () => listarAbrigos(filtrosAbrigoParaApi(filtros)),
-  });
-}
-
-export function useAbrigo(id: string) {
-  return useQuery({
-    queryKey: ["abrigo", id],
-    queryFn: () => buscarAbrigo(id),
+    queryKey: ["registros-saude", filtros],
+    queryFn: async () => {
+      const resposta = await listarRegistrosSaude(filtrosRegistroParaApi(filtros));
+      return listaRegistrosDaApi(resposta);
+    },
   });
 }

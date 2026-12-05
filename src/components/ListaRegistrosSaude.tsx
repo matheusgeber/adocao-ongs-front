@@ -3,14 +3,14 @@
 import { useState } from "react";
 import Link from "next/link";
 import ConfirmDialog from "@/components/ConfirmDialog";
-import EstadoDaLista from "@/components/EstadoDaLista";
 import FilterBar, { type FiltroConfig } from "@/components/FilterBar";
 import Paginacao from "@/components/Paginacao";
 import RegistroSaudeFormModal from "@/components/RegistroSaudeFormModal";
+import StatusBadge from "@/components/StatusBadge";
 import { useRegistrosSaude } from "@/hooks/useRegistrosSaude";
 import { excluirRegistroSaude } from "@/services/registros-saude";
 import { mensagemDeErro } from "@/lib/erros";
-import { formatarData, formatarTipoRegistro } from "@/lib/formatters";
+import { formatarData } from "@/lib/formatters";
 import { opcoesTipoRegistro, type TipoRegistro } from "@/data/registro-saude";
 
 const LIMITE = 6;
@@ -70,13 +70,19 @@ export default function ListaRegistrosSaude() {
       )}
 
       <div className="rounded-3xl bg-white p-4 shadow">
-        <EstadoDaLista
-          carregando={isLoading}
-          erro={isError ? mensagemDeErro(error) : null}
-          vazio={!!data && data.registros.length === 0}
-          mensagemVazio="Nenhum registro de saúde encontrado."
-          onTentarDeNovo={() => refetch()}
-        />
+        {isLoading && (
+          <p className="py-6 text-center font-bold text-[#2b357d]">Carregando...</p>
+        )}
+
+        {isError && (
+          <p role="alert" className="py-6 text-center font-bold text-red-800">
+            {mensagemDeErro(error)}
+          </p>
+        )}
+
+        {!isLoading && !isError && data && data.registros.length === 0 && (
+          <p className="py-6 text-center text-[#2b357d]">Nenhum registro de saúde encontrado.</p>
+        )}
 
         {data && data.registros.length > 0 && (
           <table className="w-full text-left text-sm text-[#2b357d]">
@@ -93,7 +99,9 @@ export default function ListaRegistrosSaude() {
               {data.registros.map((registro) => (
                 <tr key={registro.id} className="border-b last:border-0">
                   <td className="py-3">{formatarData(registro.data)}</td>
-                  <td className="font-bold">{formatarTipoRegistro(registro.tipo)}</td>
+                  <td>
+                    <StatusBadge status={registro.tipo} />
+                  </td>
                   <td>{registro.descricao}</td>
                   <td>
                     <Link href={`/animais/${registro.animalId}`} className="font-bold underline">

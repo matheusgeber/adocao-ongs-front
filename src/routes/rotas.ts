@@ -32,7 +32,8 @@ export const ITENS_MENU: ItemMenu[] = [
   { caminho: "/abrigos", nome: "Abrigos", icone: Warehouse, perfis: TODOS },
   { caminho: "/registros-saude", nome: "Registros de saúde", icone: Syringe, perfis: ["ADMIN", "ONG", "VOLUNTARIO"] },
   { caminho: "/adotantes", nome: "Adotantes", icone: Users, perfis: ["ADMIN", "ONG"] },
-  { caminho: "/adocoes", nome: "Adoções", icone: HeartHandshake, perfis: ["ADMIN", "ONG"] },
+  // o ADOTANTE não lista adoções na API, mas solicita, abre o detalhe e cancela
+  { caminho: "/adocoes", nome: "Adoções", icone: HeartHandshake, perfis: ["ADMIN", "ONG", "ADOTANTE"] },
   { caminho: "/visitas", nome: "Visitas", icone: CalendarCheck, perfis: TODOS },
   { caminho: "/acompanhamentos", nome: "Acompanhamentos", icone: ClipboardList, perfis: TODOS },
   { caminho: "/questionarios", nome: "Questionários", icone: ListChecks, perfis: ["ADMIN", "ONG"] },

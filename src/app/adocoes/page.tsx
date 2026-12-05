@@ -4,6 +4,8 @@ import Link from "next/link";
 import DataTable from "@/components/DataTable";
 import FilterBar from "@/components/FilterBar";
 import { Button } from "@/components/ui/button";
+import FeedbackState from "@/components/FeedbackState";
+import { useAuth } from "@/contexts/AuthContext";
 import type { FiltrosAdocao } from "@/data/adocao";
 import { useAdocoes } from "@/hooks/useAdocoes";
 import { useFiltrosUrl } from "@/hooks/useFiltrosUrl";
@@ -13,12 +15,7 @@ import { columns } from "./config/columns";
 import { filtros } from "./config/filtros";
 
 export default function AdocoesPage() {
-  const url = useFiltrosUrl<FiltrosAdocao>(["status", "animalId", "adotanteId"]);
-  const { data, isLoading, error, refetch } = useAdocoes({
-    page: url.pagina,
-    limit: url.limite,
-    ...url.filtros,
-  });
+  const { usuario } = useAuth();
 
   return (
     <div className="flex flex-col gap-6">
@@ -27,6 +24,30 @@ export default function AdocoesPage() {
         <div className="mt-2 h-1 w-12 rounded-full bg-[#f5e50f]" />
       </div>
 
+      {/* a API não deixa o ADOTANTE listar adoções (403) */}
+      {usuario?.perfil === "ADOTANTE" ? (
+        <FeedbackState
+          tipo="vazio"
+          titulo="Suas adoções"
+          mensagem="Acompanhe suas solicitações pela tela de Visitas."
+        />
+      ) : (
+        <ListaAdocoes />
+      )}
+    </div>
+  );
+}
+
+function ListaAdocoes() {
+  const url = useFiltrosUrl<FiltrosAdocao>(["status", "animalId", "adotanteId"]);
+  const { data, isLoading, error, refetch } = useAdocoes({
+    page: url.pagina,
+    limit: url.limite,
+    ...url.filtros,
+  });
+
+  return (
+    <>
       <FilterBar
         filtros={filtros}
         valores={url.filtros}
@@ -58,6 +79,6 @@ export default function AdocoesPage() {
           }
         }
       />
-    </div>
+    </>
   );
 }

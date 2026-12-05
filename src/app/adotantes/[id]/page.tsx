@@ -9,7 +9,7 @@ import FeedbackState from "@/components/FeedbackState";
 import StatusBadge from "@/components/StatusBadge";
 import { adotanteParaApi } from "@/data/adotante";
 import { useAdotante } from "@/hooks/useAdotantes";
-import { useUsuarioLogado } from "@/hooks/useUsuarioLogado";
+import { useAuth } from "@/contexts/AuthContext";
 import { mensagemDeErro } from "@/lib/erros";
 import AdotanteFormModal from "../components/AdotanteFormModal";
 
@@ -18,7 +18,7 @@ export default function AdotanteDetalhePage() {
     const router = useRouter();
     const { data: adotante, isLoading, error, refetch, atualizar, desbloquear, excluir } =
         useAdotante(id);
-    const { data: usuario } = useUsuarioLogado();
+    const { usuario } = useAuth();
     const [erroAcao, setErroAcao] = useState<string | null>(null);
 
     if (isLoading) return <FeedbackState tipo="carregando" />;

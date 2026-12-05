@@ -10,7 +10,7 @@ import { adotanteParaApi, filtrosAdotanteParaApi, opcoesBloqueadoAdotante, } fro
 import type { FiltrosAdotante } from "@/data/adotante";
 import { useAdotantes } from "@/hooks/useAdotantes";
 import { useFiltrosUrl } from "@/hooks/useFiltrosUrl";
-import { useUsuarioLogado } from "@/hooks/useUsuarioLogado";
+import { useAuth } from "@/contexts/AuthContext";
 import { mensagemDeErro } from "@/lib/erros";
 import { lilita } from "@/lib/fontes";
 import AdotanteFormModal from "./components/AdotanteFormModal";
@@ -33,7 +33,7 @@ function AdotantesLista() {
     const { data, isLoading, error, refetch, criar, atualizar, excluir } = useAdotantes(
         filtrosAdotanteParaApi({ page: pagina, limit: limite, ...filtros })
     );
-    const { data: usuario } = useUsuarioLogado();
+    const { usuario } = useAuth();
     const [erroAcao, setErroAcao] = useState<string | null>(null);
 
     const ehAdmin = usuario?.perfil === "ADMIN";

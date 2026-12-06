@@ -2,6 +2,7 @@ import {
   Building2,
   CalendarCheck,
   ClipboardList,
+  ClipboardPen,
   HeartHandshake,
   LayoutDashboard,
   ListChecks,
@@ -37,6 +38,7 @@ export const ITENS_MENU: ItemMenu[] = [
   { caminho: "/adocoes", nome: "Adoções", icone: HeartHandshake, perfis: ["ADMIN", "ONG", "ADOTANTE"] },
   { caminho: "/visitas", nome: "Visitas", icone: CalendarCheck, perfis: TODOS },
   { caminho: "/acompanhamentos", nome: "Acompanhamentos", icone: ClipboardList, perfis: TODOS },
+  { caminho: "/questionarios/responder", nome: "Responder questionário", icone: ClipboardPen, perfis: ["ADOTANTE"] },
   { caminho: "/questionarios", nome: "Questionários", icone: ListChecks, perfis: ["ADMIN", "ONG"] },
   { caminho: "/perguntas", nome: "Perguntas", icone: MessageCircleQuestion, perfis: ["ADMIN"] },
   // a ONG entra em ONGs para editar a própria (editar outra dá 403 na API)

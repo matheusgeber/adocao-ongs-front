@@ -55,3 +55,18 @@ export function useAdotante(id: string) {
 
     return { ...query, atualizar, desbloquear, excluir };
 }
+
+export function useMeuAdotante() {
+    const query = useQuery({
+        queryKey: ["adotante", "me"],
+        queryFn: async () => toAdotante(await adotantesService.buscarMeu()),
+        retry: false,
+    });
+
+    async function cadastrar(payload: CriarAdotantePayload) {
+        await adotantesService.criar(payload);
+        await query.refetch();
+    }
+
+    return { ...query, cadastrar };
+}

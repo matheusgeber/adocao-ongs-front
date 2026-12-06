@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
+import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Sidebar from "@/components/Sidebar";
 import { useAuth } from "@/contexts/AuthContext";
@@ -22,7 +23,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     return (
       <div className="flex min-h-screen flex-col">
         <main className="flex-1">{children}</main>
-        <div>Footer do Rodrigues</div>
+        <Footer />
       </div>
     );
   }
@@ -47,7 +48,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </main>
       </div>
 
-      <div>Footer do Rodrigues</div>
+      <Footer />
     </div>
   );
 }

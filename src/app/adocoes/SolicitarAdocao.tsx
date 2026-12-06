@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import FeedbackState from "@/components/FeedbackState";
 import FormModal from "@/components/FormModal";
-import FormBuilder from "@/components/FormsBuilder";
+import FormBuilder from "@/components/FormBuilder";
 import { useEnvio } from "@/hooks/useEnvio";
 import { useSolicitacao } from "@/hooks/useAdocoes";
 import { mensagemDeErro } from "@/lib/erros";

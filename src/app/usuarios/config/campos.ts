@@ -1,5 +1,5 @@
 import type { FieldValues } from "react-hook-form";
-import type { Campo, OpcaoCampo } from "@/components/FormsBuilder";
+import type { Campo, OpcaoCampo } from "@/components/FormBuilder";
 
 const regraEmail = {
   required: "Informe o e-mail",

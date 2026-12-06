@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { filtrosAnimalParaApi } from "@/data/animal";
 import type { UsuarioApi } from "@/data/usuario";
 import * as adocoesService from "@/services/adocoes/adocoes.service";
-import { listarAnimais } from "@/services/animais";
+import { listarAnimais } from "@/services/animais/animais";
 import * as visitasService from "@/services/visitas/visitas.service";
 
 // os cards do dashboard só precisam do total, então cada lista é pedida com limit=1

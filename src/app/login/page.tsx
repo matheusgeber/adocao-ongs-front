@@ -1,7 +1,7 @@
 "use client";
 
 import { PawPrint } from "lucide-react";
-import FormBuilder, { type Campo } from "@/components/FormsBuilder";
+import FormBuilder, { type Campo } from "@/components/FormBuilder";
 import { useLogin } from "@/hooks/useLogin";
 import { lilita } from "@/lib/fontes";
 import type { LoginPayload } from "@/services/auth/auth.service";

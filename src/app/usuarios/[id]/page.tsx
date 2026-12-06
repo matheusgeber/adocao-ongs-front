@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import DetailCard from "@/components/DetailCard";
 import FeedbackState from "@/components/FeedbackState";
 import FormModal from "@/components/FormModal";
-import FormBuilder from "@/components/FormsBuilder";
+import FormBuilder from "@/components/FormBuilder";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import { useUsuario } from "@/hooks/useUsuarios";
 import { useOngs } from "@/hooks/useOngs";

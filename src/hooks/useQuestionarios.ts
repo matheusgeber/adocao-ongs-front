@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import * as questionariosService from "@/services/questionarios/questionarios.service";
-import type { ListarQuestionariosParams, RevisarQuestionarioPayload, } from "@/services/questionarios/questionarios.service";
+import type { EnviarQuestionarioPayload, ListarQuestionariosParams, RevisarQuestionarioPayload, } from "@/services/questionarios/questionarios.service";
 import { toPaginaQuestionarios, toQuestionario } from "@/data/questionario";
+
 
 export function useQuestionarios(params: ListarQuestionariosParams) {
     const query = useQuery({
@@ -40,4 +41,12 @@ export function useQuestionario(id: string) {
     }
 
     return { ...query, revisar, excluir };
+}
+
+export function useEnviarQuestionario() {
+    async function enviar(payload: EnviarQuestionarioPayload) {
+        return toQuestionario(await questionariosService.enviar(payload));
+    }
+
+    return { enviar };
 }

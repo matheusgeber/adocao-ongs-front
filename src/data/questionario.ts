@@ -28,6 +28,7 @@ export type Questionario = {
     observacaoOng: string | null;
     adotanteId: string;
     respostas: RespostaQuestionarioApi[];
+    status: string;
 };
 
 export type FiltrosQuestionario = {
@@ -52,6 +53,7 @@ export function toQuestionario(questionario: QuestionarioApi): Questionario {
         observacaoOng: questionario.observacaoOng,
         adotanteId: questionario.adotanteId,
         respostas: questionario.respostas ?? [],
+        status: questionario.revisado ? "Revisado" : "Pendente",
     };
 }
 
@@ -61,4 +63,24 @@ export function toPaginaQuestionarios(resposta: RespostaPaginada<QuestionarioApi
 
 export function filtrosQuestionarioParaApi(filtros: FiltrosQuestionario) {
     return limparFiltros(filtros);
+}
+
+export const opcoesPontuacaoMinima = [
+    { valor: "", rotulo: "Todas" },
+    { valor: "50", rotulo: "50 ou mais" },
+    { valor: "70", rotulo: "70 ou mais" },
+    { valor: "90", rotulo: "90 ou mais" },
+];
+
+export type ValoresRevisao = {
+    pontuacao: string;
+    observacaoOng: string;
+};
+
+export function revisaoParaApi(valores: ValoresRevisao) {
+    const observacao = valores.observacaoOng?.trim();
+    return {
+        pontuacao: Number(valores.pontuacao),
+        observacaoOng: observacao ? observacao : undefined,
+    };
 }

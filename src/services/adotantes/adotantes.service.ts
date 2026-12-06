@@ -52,3 +52,8 @@ export async function desbloquear(id: string) {
 export async function excluir(id: string) {
     await api.delete(`/adotantes/${id}`);
 }
+
+export async function buscarMeu() {
+    const { data } = await api.get<AdotanteApi>("/adotantes/me");
+    return data;
+}

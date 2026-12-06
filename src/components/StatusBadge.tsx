@@ -24,6 +24,7 @@ const cores: Record<string, string> = {
     BLOQUEADO: VERMELHO,
     ATIVA: VERDE,
     ATIVO: VERDE,
+    REVISADO: VERDE,
 };
 
 function chaveDoStatus(status: string) {

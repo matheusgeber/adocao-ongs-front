@@ -17,6 +17,7 @@ export type Campo = {
   opcoes?: OpcaoCampo[];
   regras?: RegisterOptions;
   placeholder?: string;
+  maxLength?: number;
 };
 
 type FormBuilderProps = {
@@ -79,6 +80,7 @@ export default function FormBuilder({
                 id={campo.nome}
                 type={tiposHtml[campo.tipo]}
                 placeholder={campo.placeholder}
+                maxLength={campo.maxLength}
                 className={`rounded-full border-2 px-4 ${erro ? "border-red-700" : "border-[#e5e7f0]"}`}
                 {...register(campo.nome, campo.regras)}
               />

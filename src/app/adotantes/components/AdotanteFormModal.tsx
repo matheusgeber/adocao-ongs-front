@@ -25,6 +25,7 @@ const campoCpf: Campo = {
     rotulo: "CPF",
     tipo: "texto",
     placeholder: "Somente números (11 dígitos)",
+    maxLength: 11,
     regras: {
         validate: (valor) => soDigitos(valor).length === 11 || "O CPF deve ter 11 dígitos",
     },
@@ -34,7 +35,8 @@ const campoTelefone: Campo = {
     nome: "telefone",
     rotulo: "Telefone",
     tipo: "texto",
-    placeholder: "DDD + número",
+    placeholder: "DDD + número, somente números",
+    maxLength: 11,
     regras: {
         validate: (valor) => {
             const tamanho = soDigitos(valor).length;

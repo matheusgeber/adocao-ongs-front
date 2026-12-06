@@ -1,4 +1,4 @@
-import type { Campo } from "@/components/FormsBuilder";
+import type { Campo } from "@/components/FormBuilder";
 
 export const camposRevisao: Campo[] = [
     {

@@ -2,7 +2,7 @@
 
 import type { FieldValues } from "react-hook-form";
 import FormModal from "@/components/FormModal";
-import FormBuilder from "@/components/FormsBuilder";
+import FormBuilder from "@/components/FormBuilder";
 import { useEnvio } from "@/hooks/useEnvio";
 import { camposPergunta } from "../config/campos";
 

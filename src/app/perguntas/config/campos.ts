@@ -1,4 +1,4 @@
-import type { Campo } from "@/components/FormsBuilder";
+import type { Campo } from "@/components/FormBuilder";
 import { opcoesCategoriaPergunta } from "@/data/pergunta";
 
 export const camposPergunta: Campo[] = [

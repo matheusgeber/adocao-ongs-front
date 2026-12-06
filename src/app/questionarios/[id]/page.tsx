@@ -6,7 +6,7 @@ import ConfirmDialog from "@/components/ConfirmDialog";
 import DataTable from "@/components/DataTable";
 import DetailCard from "@/components/DetailCard";
 import FeedbackState from "@/components/FeedbackState";
-import FormBuilder from "@/components/FormsBuilder";
+import FormBuilder from "@/components/FormBuilder";
 import FormModal from "@/components/FormModal";
 import StatusBadge from "@/components/StatusBadge";
 import { useAuth } from "@/contexts/AuthContext";

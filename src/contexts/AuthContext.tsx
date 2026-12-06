@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState, useSyncExternalStore } from "react";
 import { isAuthenticated, removeToken, setToken } from "@/lib/auth";
 import { login, logout, me } from "@/services/auth/auth.service";
 import type { UsuarioApi } from "@/data/usuario";
@@ -56,6 +56,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+const nadaParaOuvir = () => () => {};
+
 export function useAuth() {
-  return useContext(AuthContext);
+  const auth = useContext(AuthContext);
+  // no servidor o usuário nunca está carregado (o /auth/me roda só no navegador). Se o /me
+  // responder antes de o React terminar de hidratar o layout, a tela montaria com o usuário
+  // e o HTML do servidor sem ele, dando erro de hidratação. Até hidratar, devolve o mesmo
+  // que o servidor viu.
+  const hidratado = useSyncExternalStore(nadaParaOuvir, () => true, () => false);
+  if (!hidratado) return { ...auth, usuario: null, carregando: true };
+  return auth;
 }

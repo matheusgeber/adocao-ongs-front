@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { listarRegistrosSaude } from "@/services/registros-saude";
+import { listarRegistrosSaude } from "@/services/registros-saude/registros-saude";
 import {
   filtrosRegistroParaApi,
   listaRegistrosDaApi,

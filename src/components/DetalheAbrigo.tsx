@@ -7,7 +7,7 @@ import AbrigoFormModal from "@/components/AbrigoFormModal";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import EstadoDaLista from "@/components/EstadoDaLista";
 import { useAbrigo } from "@/hooks/useAbrigos";
-import { excluirAbrigo } from "@/services/abrigos";
+import { excluirAbrigo } from "@/services/abrigos/abrigos";
 import { mensagemDeErro } from "@/lib/erros";
 
 export default function DetalheAbrigo({ id }: { id: string }) {

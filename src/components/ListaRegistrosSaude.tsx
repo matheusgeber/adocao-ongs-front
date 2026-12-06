@@ -8,7 +8,7 @@ import Paginacao from "@/components/Paginacao";
 import RegistroSaudeFormModal from "@/components/RegistroSaudeFormModal";
 import StatusBadge from "@/components/StatusBadge";
 import { useRegistrosSaude } from "@/hooks/useRegistrosSaude";
-import { excluirRegistroSaude } from "@/services/registros-saude";
+import { excluirRegistroSaude } from "@/services/registros-saude/registros-saude";
 import { mensagemDeErro } from "@/lib/erros";
 import { formatarData } from "@/lib/formatters";
 import { opcoesTipoRegistro, type TipoRegistro } from "@/data/registro-saude";

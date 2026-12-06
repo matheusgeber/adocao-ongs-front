@@ -9,7 +9,7 @@ import EstadoDaLista from "@/components/EstadoDaLista";
 import FilterBar, { type FiltroConfig } from "@/components/FilterBar";
 import Paginacao from "@/components/Paginacao";
 import { useAnimais } from "@/hooks/useAnimais";
-import { excluirAnimal } from "@/services/animais";
+import { excluirAnimal } from "@/services/animais/animais";
 import { mensagemDeErro } from "@/lib/erros";
 import { formatarEspecie, formatarPorte } from "@/lib/formatters";
 import { opcoesEspecie, opcoesPorte, opcoesStatus, type Porte, type StatusAnimal } from "@/data/animal";

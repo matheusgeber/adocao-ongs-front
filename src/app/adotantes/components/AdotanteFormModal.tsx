@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { FieldValues } from "react-hook-form";
 import FormModal from "@/components/FormModal";
-import FormBuilder, { type Campo } from "@/components/FormsBuilder";
+import FormBuilder, { type Campo } from "@/components/FormBuilder";
 import { mensagemDeErro } from "@/lib/erros";
 
 function soDigitos(valor: unknown) {

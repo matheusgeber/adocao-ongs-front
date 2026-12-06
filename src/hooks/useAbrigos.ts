@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { buscarAbrigo, listarAbrigos } from "@/services/abrigos";
+import { buscarAbrigo, listarAbrigos } from "@/services/abrigos/abrigos";
 import {
   filtrosAbrigoParaApi,
   type AbrigoApi,

@@ -5,7 +5,7 @@ import type { FieldValues } from "react-hook-form";
 import FormModal from "@/components/FormModal";
 import FormBuilder, { type Campo } from "@/components/FormBuilder";
 import { useAnimais } from "@/hooks/useAnimais";
-import { atualizarRegistroSaude, criarRegistroSaude } from "@/services/registros-saude";
+import { atualizarRegistroSaude, criarRegistroSaude } from "@/services/registros-saude/registros-saude";
 import { mensagemDeErro } from "@/lib/erros";
 import {
   opcoesTipoRegistro,

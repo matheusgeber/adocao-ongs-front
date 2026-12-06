@@ -4,7 +4,7 @@ import ConfirmDialog from "@/components/ConfirmDialog";
 import DataTable from "@/components/DataTable";
 import FilterBar from "@/components/FilterBar";
 import FormModal from "@/components/FormModal";
-import FormBuilder from "@/components/FormsBuilder";
+import FormBuilder from "@/components/FormBuilder";
 import { useAuth } from "@/contexts/AuthContext";
 import {
   opcoesTipoAcompanhamento,

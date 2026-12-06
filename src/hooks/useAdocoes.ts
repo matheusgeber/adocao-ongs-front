@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import * as adocoesService from "@/services/adocoes/adocoes.service";
-import { listarAnimais } from "@/services/animais";
+import { listarAnimais } from "@/services/animais/animais";
 import { toPaginaAdocoes, type FiltrosAdocao } from "@/data/adocao";
 import { filtrosAnimalParaApi, listaAnimaisDaApi } from "@/data/animal";
 

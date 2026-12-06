@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { buscarAnimal, listarAnimais } from "@/services/animais";
+import { buscarAnimal, listarAnimais } from "@/services/animais/animais";
 import {
   animalDaApi,
   filtrosAnimalParaApi,

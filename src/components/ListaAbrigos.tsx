@@ -8,7 +8,7 @@ import EstadoDaLista from "@/components/EstadoDaLista";
 import FilterBar, { type FiltroConfig } from "@/components/FilterBar";
 import Paginacao from "@/components/Paginacao";
 import { useAbrigos } from "@/hooks/useAbrigos";
-import { excluirAbrigo } from "@/services/abrigos";
+import { excluirAbrigo } from "@/services/abrigos/abrigos";
 import { mensagemDeErro } from "@/lib/erros";
 
 const LIMITE = 6;

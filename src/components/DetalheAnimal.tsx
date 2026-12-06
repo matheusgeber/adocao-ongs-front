@@ -11,7 +11,7 @@ import RegistroSaudeFormModal from "@/components/RegistroSaudeFormModal";
 import TransferirAnimalModal from "@/components/TransferirAnimalModal";
 import { useAnimal } from "@/hooks/useAnimais";
 import { useRegistrosSaude } from "@/hooks/useRegistrosSaude";
-import { excluirAnimal } from "@/services/animais";
+import { excluirAnimal } from "@/services/animais/animais";
 import { mensagemDeErro } from "@/lib/erros";
 import { formatarData, formatarEspecie, formatarPorte, formatarTipoRegistro } from "@/lib/formatters";
 

@@ -5,7 +5,7 @@ import type { FieldValues } from "react-hook-form";
 import FormModal from "@/components/FormModal";
 import FormBuilder, { type Campo } from "@/components/FormBuilder";
 import { useAbrigos } from "@/hooks/useAbrigos";
-import { atualizarAnimal, criarAnimal } from "@/services/animais";
+import { atualizarAnimal, criarAnimal } from "@/services/animais/animais";
 import { mensagemDeErro } from "@/lib/erros";
 import {
   animalParaApi,

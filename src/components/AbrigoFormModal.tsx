@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { FieldValues } from "react-hook-form";
 import FormModal from "@/components/FormModal";
 import FormBuilder, { type Campo } from "@/components/FormBuilder";
-import { atualizarAbrigo, criarAbrigo } from "@/services/abrigos";
+import { atualizarAbrigo, criarAbrigo } from "@/services/abrigos/abrigos";
 import { mensagemDeErro } from "@/lib/erros";
 import {
   abrigoParaApi,

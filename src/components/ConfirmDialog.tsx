@@ -7,21 +7,25 @@ import FormModal from "@/components/FormModal";
 type ConfirmDialogProps = {
   title: string;
   triggerText?: string;
+  textoConfirmar?: string;
+  variante?: "destructive" | "default";
   onConfirmar: () => void | Promise<void>;
 };
 
 export default function ConfirmDialog({
   title,
   triggerText = "Deletar",
+  textoConfirmar = "Confirmar Exclusão",
+  variante = "destructive",
   onConfirmar,
 }: ConfirmDialogProps) {
   const [enviando, setEnviando] = useState(false);
 
   return (
-    <FormModal title={title} triggerText={triggerText} triggerVariant="destructive">
+    <FormModal title={title} triggerText={triggerText} triggerVariant={variante}>
       {(setOpen) => (
         <Button
-          variant="destructive"
+          variant={variante}
           className="w-full rounded-full"
           disabled={enviando}
           onClick={async () => {
@@ -31,7 +35,7 @@ export default function ConfirmDialog({
             setOpen(false);
           }}
         >
-          {enviando ? "Excluindo..." : "Confirmar Exclusão"}
+          {enviando ? "Enviando..." : textoConfirmar}
         </Button>
       )}
     </FormModal>

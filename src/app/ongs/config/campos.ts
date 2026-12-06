@@ -1,4 +1,4 @@
-import type { Campo } from "@/components/FormsBuilder";
+import type { Campo } from "@/components/FormBuilder";
 
 // a API só aceita os dígitos, então a validação ignora pontos, barras e traços
 // e a tela tira a máscara antes de enviar
